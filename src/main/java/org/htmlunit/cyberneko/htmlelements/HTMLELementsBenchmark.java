@@ -81,6 +81,10 @@ public class HTMLELementsBenchmark {
             new org.htmlunit.cyberneko.htmlelements.new417.HTMLElements.HTMLElementsWithCache(new org.htmlunit.cyberneko.htmlelements.new417.HTMLElements());
     private static final org.htmlunit.cyberneko.htmlelements.new417_2.HTMLElements.HTMLElementsWithCache htmlElementsNew417_2 =
             new org.htmlunit.cyberneko.htmlelements.new417_2.HTMLElements.HTMLElementsWithCache(new org.htmlunit.cyberneko.htmlelements.new417_2.HTMLElements());
+    private static final org.htmlunit.cyberneko.HTMLElements htmlElementsCurrent =
+            new org.htmlunit.cyberneko.HTMLElements();
+    private static final org.htmlunit.cyberneko.HTMLElements.HTMLElementsWithCache htmlElementsCurrentWithCache =
+            new org.htmlunit.cyberneko.HTMLElements.HTMLElementsWithCache(htmlElementsCurrent);
 
     @Setup
     public void setup(BenchmarkParams params) throws IOException {
@@ -187,6 +191,41 @@ public class HTMLELementsBenchmark {
 
         for (final String tagName : tagNames) {
             last = htmlElementsNew417_2.getElement(tagName);
+        }
+
+        return last;
+    }
+
+    @Benchmark
+    public org.htmlunit.cyberneko.HTMLElements.Element currentHTMLElements() {
+        org.htmlunit.cyberneko.HTMLElements.Element last = null;
+
+        for (final String tagName : tagNames) {
+            last = htmlElementsCurrent.getElement(tagName);
+        }
+
+        return last;
+    }
+
+    @Benchmark
+    public org.htmlunit.cyberneko.HTMLElements.Element currentHTMLElementsWithCache() {
+        org.htmlunit.cyberneko.HTMLElements.Element last = null;
+
+        for (final String tagName : tagNames) {
+            last = htmlElementsCurrentWithCache.getElement(tagName);
+        }
+
+        return last;
+    }
+
+    @Benchmark
+    public org.htmlunit.cyberneko.HTMLElements.Element currentHTMLElementsFreshCache() {
+        final org.htmlunit.cyberneko.HTMLElements.HTMLElementsWithCache cache =
+                new org.htmlunit.cyberneko.HTMLElements.HTMLElementsWithCache(htmlElementsCurrent);
+        org.htmlunit.cyberneko.HTMLElements.Element last = null;
+
+        for (final String tagName : tagNames) {
+            last = cache.getElement(tagName);
         }
 
         return last;
